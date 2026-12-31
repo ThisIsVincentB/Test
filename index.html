@@ -152,6 +152,7 @@ let st=Object.assign(fresh(),load()),hist=[],find="",warn="";
 // ---------- Musik: 30-Sekunden-Ausschnitte, erst Deezer, dann Apple ----------
 const norm=x=>String(x).toLowerCase().normalize("NFKD").replace(/\(.*?\)|\[.*?\]| - .*$/g,"").replace(/\bpart i\b/,"pt 1").replace(/[^a-z0-9]/g,"");
 const lead=s=>s.a.split(/ feat\. | & |, /)[0],plain=x=>x.replace(/\(.*?\)/g,"").replace(/’/g,"'").replace(/\s+/g," ").trim();
+const PIN={"Jenny from the Block":/track ?masters/i}; // hier ist der "Remix" die bekannte Single
 const RAW=/a ?cappella/i,BAD=/\b(a ?cappella|karaoke|remix|mix|live|sped|slowed|cover|acoustic|instrumental|tribute|nightcore|workout)\b/i,EDIT=/\b(edit|version|revisited)\b/i,full=x=>x.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g,"");
 let jn=0;
 const jsonp=url=>new Promise((ok,no)=>{const n="__wgmcb"+(++jn),el=document.createElement("script"),end=()=>{clearTimeout(t);el.remove();window[n]=()=>{}};
@@ -160,7 +161,7 @@ const jsonp=url=>new Promise((ok,no)=>{const n="__wgmcb"+(++jn),el=document.crea
 // rows: {title, artist, url, rank}
 function best(s,rows){const T=norm(s.t),A1=norm(lead(s));
   const m=rows.filter(r=>r.url&&/^https:\/\//.test(r.url)&&norm(r.title).startsWith(T.slice(0,14))&&(x=>x&&(x.includes(A1)||A1.includes(x)))(norm(r.artist)));
-  const score=r=>(norm(r.title)===T?4:0)+(full(r.title).includes(full(s.t))?2:0)+(BAD.test(r.title)&&!BAD.test(s.t)?-5:0)+(RAW.test(r.title)?-9:0)+(EDIT.test(r.title)?-1:0)+Math.min(1,(r.rank||0)/1e6);
+  const score=r=>(norm(r.title)===T?4:0)+(full(r.title).includes(full(s.t))?2:0)+(BAD.test(r.title)&&!BAD.test(s.t)?-5:0)+(RAW.test(r.title)?-9:0)+(PIN[s.t]&&PIN[s.t].test(r.title)&&!RAW.test(r.title)?20:0)+(EDIT.test(r.title)?-1:0)+Math.min(1,(r.rank||0)/1e6);
   return m.sort((a,b)=>score(b)-score(a))[0]||null}
 const deezer=async q=>{const d=await jsonp("https://api.deezer.com/search?limit=15&output=jsonp&q="+encodeURIComponent(q));if(d.error)throw new Error("deezer "+d.error.code);
   return(d.data||[]).map(x=>({title:x.title,artist:x.artist&&x.artist.name||"",url:x.preview,rank:x.rank}))};
