@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>White Girl Music Quiz</title>
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WGM Quiz">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Titan+One&display=swap">
+<style>
+:root{--pink:#ff5aa5;--deep:#c4126a;--ink:#3d0324;--pale:#ffd9ea;--lime:#dcff4a;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--pink);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,.num{font-family:"Titan One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,10.5vw,52px)}h2{font-size:26px}
+p{margin:0}
+button,.play{font:800 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);border:0;border-radius:14px;min-height:48px;padding:12px 16px;background:var(--white);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input[type=text],input[type=search]{font:600 16px Figtree,system-ui,sans-serif;width:100%;min-height:48px;border:0;border-radius:14px;padding:0 14px;background:var(--white);color:var(--ink)}
+#app{height:100%;display:flex;flex-direction:column}
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.in{max-width:640px;margin:0 auto;padding:16px}
+#foot{background:var(--deep);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#foot>div{max-width:608px;margin:0 auto;display:flex;gap:10px}
+#foot button{flex:1}
+.go{background:var(--lime)!important;font-size:18px}
+#foot .go:disabled{background:#f2a3c8!important;opacity:1}
+.quiet{background:transparent;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="heart" d="M0 -9C-7 -25 -32 -21 -30 -1C-28 15 -10 24 0 34C10 24 28 15 30 -1C32 -21 7 -25 0 -9Z"/>
+<path id="star" d="M0 -14C2 -4 4 -2 14 0C4 2 2 4 0 14C-2 4 -4 2 -14 0C-4 -2 -2 -4 0 -14Z"/>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ff9ccb"/></linearGradient>
+<clipPath id="cb"><circle cx="180" cy="128" r="92"/></clipPath>
+<symbol id="ball" viewBox="0 0 360 236">
+<path fill="#ff7db9" d="M180 128L-20 20V96ZM180 128L70 -10H128ZM180 128L236 -10H300ZM180 128L380 40V120ZM180 128L380 190V260H330ZM180 128L-20 170V250H40Z"/>
+<path stroke="#3d0324" stroke-width="4" d="M180 0V40"/><rect x="164" y="26" width="32" height="16" rx="4" fill="#3d0324"/>
+<circle cx="180" cy="128" r="92" fill="url(#gb)"/>
+<g clip-path="url(#cb)">
+<path fill="#c4126a" opacity=".28" d="M290 40C300 160 220 226 90 222L200 260L320 200Z"/>
+<g fill="none" stroke="#c4126a" stroke-opacity=".5" stroke-width="2">
+<ellipse cx="180" cy="128" rx="18" ry="92"/><ellipse cx="180" cy="128" rx="48" ry="92"/><ellipse cx="180" cy="128" rx="74" ry="92"/>
+<path d="M100 66Q180 84 260 66M88 92Q180 114 272 92M84 122Q180 146 276 122M88 152Q180 178 272 152M102 182Q180 206 258 182"/></g>
+<path fill="#fff" d="M121 71L134 74L129 100L112 97ZM234 153L250 150L244 178L230 181ZM163 40L176 41L174 74L160 73Z"/>
+<path fill="#dcff4a" d="M236 74L250 70L258 94L243 98ZM108 157L126 162L132 187L116 184Z"/>
+<path fill="#a9e4ff" d="M184 168L198 168L197 200L183 201ZM100 98L108 99L105 126L96 125Z"/></g>
+<g stroke="#3d0324" stroke-width="5" stroke-linejoin="round"><path fill="none" d="M166 114Q180 106 194 114M106 112L92 104M254 112L268 104"/>
+<use href="#heart" transform="translate(136 116)" fill="#ff2f8e"/><use href="#heart" transform="translate(224 116)" fill="#ff2f8e"/></g>
+<path fill="#fff" opacity=".75" d="M116 108Q120 98 130 101L122 118ZM204 108Q208 98 218 101L210 118Z"/>
+<path fill="#3d0324" d="M152 174Q180 168 208 174Q200 200 180 200Q160 200 152 174Z"/><path fill="#ff2f8e" d="M164 192Q180 182 196 192Q190 200 180 200Q170 200 164 192Z"/>
+<g fill="#fff"><use href="#star" transform="translate(44 60) scale(1.3)"/><use href="#star" transform="translate(318 150) scale(1.5)"/><use href="#star" transform="translate(300 34)"/></g>
+<g fill="#dcff4a"><use href="#star" transform="translate(58 184) scale(1.2)"/><use href="#star" transform="translate(332 84) scale(.8)"/></g>
+</symbol></defs></svg>
+<div id="app">
+<style>
+header{background:var(--deep);color:#fff}
+header>div{max-width:640px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center}
+.score{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.score span{flex:none;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600;line-height:1.3;color:#fff;border:2px solid #ffffff55}
+.score .on{background:#fff;color:var(--ink);border-color:#fff}
+header button{min-height:44px;padding:8px 12px;font-size:15px}
+</style>
+<header id="head" hidden></header>
+<main id="main">
+<style>
+.hero{background:var(--pink)}.hero svg{display:block;width:100%;height:min(34vh,300px)}
+.ttl{text-align:center;color:#fff;text-shadow:0 3px 0 var(--deep)}
+.sub{text-align:center;font-weight:600;margin-top:8px}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:800;padding:0;margin-bottom:8px}
+.team{display:flex;gap:8px;margin-bottom:8px}.team button{flex:none;width:48px;padding:0;background:var(--pale);font-size:22px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg button{background:var(--pale);padding:10px 4px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.hint{font-size:14px;margin-top:8px}
+.dj{background:#fff;border-radius:20px;padding:16px;display:grid;gap:12px}
+.play{background:var(--lime);font-size:19px;min-height:60px;width:100%}.play.again{background:var(--pale);font-size:16px;min-height:48px}
+.line{margin:20px 0 8px}
+.card{display:flex;align-items:center;gap:14px;border-radius:16px;padding:10px 14px}
+.card .num{font-size:28px;flex:none}.card b,.card small{display:block;line-height:1.3;overflow-wrap:anywhere}.card small{font-size:14px}
+.slot{width:100%;min-height:46px;margin:6px 0;background:transparent;border:2px dashed var(--ink);font-size:15px;font-weight:600;padding:8px}
+.slot[aria-pressed=true]{background:var(--ink);color:#fff;border-style:solid;font-weight:800}
+.slot.theirs{background:#fff;border-style:solid;opacity:1}
+.mini button{background:var(--pale);font-size:15px;min-height:44px;padding:8px 14px}
+.big{border-radius:26px;padding:28px 18px;text-align:center;animation:pop .35s ease-out}
+.big .num{font-size:clamp(76px,26vw,120px)}.big b{display:block;font-size:24px;line-height:1.2;margin-top:8px}.big p{margin-top:6px}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg)}to{transform:none}}
+.say{text-align:center;color:#fff;text-shadow:0 2px 0 var(--deep);margin:4px 0 16px}
+.under{margin-top:16px;display:grid;gap:10px;text-align:center}
+[aria-pressed=true].tog{background:var(--ink);color:#fff}
+ol,ul{margin:0;padding-left:22px}li{margin:8px 0}
+.sheet{background:#fff;border-radius:20px;padding:16px;margin-top:16px}
+.yr{margin:18px 0 6px}.song{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:6px;min-height:52px;cursor:pointer}
+.song input{width:22px;height:22px;accent-color:var(--deep);flex:none}.song small{display:block;font-size:14px;line-height:1.3}
+.rank{display:grid;gap:8px;margin-top:16px}.rank div{display:flex;justify-content:space-between;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;font-weight:600}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:14px;margin-bottom:12px}
+.pl button{width:64px;height:64px;padding:0;border-radius:50%;background:var(--lime)}.pl svg{fill:var(--ink)}.pl .ic-pause,.pl.s-play .ic-play{display:none}.pl.s-play .ic-pause{display:block}.pl.s-load button{opacity:.5}
+.pl b{display:block;font-size:19px;line-height:1.2}.pl span{font-size:14px;line-height:1.35;display:block;margin-top:3px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:36px}.eq i{width:6px;height:8px;border-radius:3px;background:var(--pink)}.pl.s-play .eq i{height:36px;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}.pl.s-play .eq i:nth-child(2){animation-delay:-.45s}.pl.s-play .eq i:nth-child(3){animation-delay:-.2s}.pl.s-play .eq i:nth-child(4){animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:none}}
+.track{grid-column:1/-1;height:6px;border-radius:3px;background:#ffffff33;margin-top:12px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--lime)}
+</style>
+<div id="view"></div>
+</main>
+<footer id="foot"><div></div></footer>
+</div>
+<script>
+{
+// Jahr = erste Veröffentlichung (Album oder Single). 4. Wert: zweites gültiges Jahr, 5. Wert: Hinweis dazu.
+const S=[
+[2000,"Oops!... I Did It Again","Britney Spears"],[2000,"Bye Bye Bye","*NSYNC"],[2000,"Teenage Dirtbag","Wheatus"],[2000,"Can’t Fight the Moonlight","LeAnn Rimes"],[2000,"Independent Women Part I","Destiny’s Child"],
+[2001,"Survivor","Destiny’s Child"],[2001,"I’m a Slave 4 U","Britney Spears"],[2001,"Can’t Get You Out of My Head","Kylie Minogue"],[2001,"Lady Marmalade","Christina Aguilera, Lil’ Kim, Mýa & P!nk"],[2001,"Get the Party Started","P!nk"],[2001,"Whenever, Wherever","Shakira"],[2001,"Murder on the Dancefloor","Sophie Ellis-Bextor"],[2001,"Daylight in Your Eyes","No Angels"],
+[2002,"Complicated","Avril Lavigne"],[2002,"Sk8er Boi","Avril Lavigne"],[2002,"A Thousand Miles","Vanessa Carlton",2001,"2001 schon auf einem Film-Soundtrack, Single 2002"],[2002,"Dirrty","Christina Aguilera feat. Redman"],[2002,"All the Things She Said","t.A.T.u."],[2002,"The Ketchup Song (Aserejé)","Las Ketchup"],[2002,"Jenny from the Block","Jennifer Lopez"],
+[2003,"Crazy in Love","Beyoncé feat. Jay-Z"],[2003,"Mr. Brightside","The Killers"],[2003,"Bring Me to Life","Evanescence"],[2003,"Toxic","Britney Spears",2004,"Album 2003, Single 2004"],[2003,"Hey Ya!","OutKast"],[2003,"Stacy’s Mom","Fountains of Wayne"],[2003,"What Dreams Are Made Of","Hilary Duff"],
+[2004,"Since U Been Gone","Kelly Clarkson"],[2004,"Unwritten","Natasha Bedingfield"],[2004,"My Happy Ending","Avril Lavigne"],[2004,"Hollaback Girl","Gwen Stefani",2005,"Album 2004, Single 2005"],[2004,"Yeah!","Usher feat. Lil Jon & Ludacris"],[2004,"Rumors","Lindsay Lohan"],[2004,"Left Outside Alone","Anastacia"],
+[2005,"Pon de Replay","Rihanna"],[2005,"Don’t Cha","The Pussycat Dolls feat. Busta Rhymes"],[2005,"Hung Up","Madonna"],[2005,"My Humps","Black Eyed Peas"],[2005,"Push the Button","Sugababes"],[2005,"Before He Cheats","Carrie Underwood",2006,"Album 2005, Single 2006"],
+[2006,"Hips Don’t Lie","Shakira feat. Wyclef Jean"],[2006,"SexyBack","Justin Timberlake"],[2006,"Promiscuous","Nelly Furtado feat. Timbaland"],[2006,"Rehab","Amy Winehouse"],[2006,"Fergalicious","Fergie"],[2006,"Breaking Free","High School Musical Cast"],[2006,"Stars Are Blind","Paris Hilton"],[2006,"The Best of Both Worlds","Hannah Montana"],
+[2007,"Umbrella","Rihanna feat. Jay-Z"],[2007,"Don’t Stop the Music","Rihanna"],[2007,"Girlfriend","Avril Lavigne"],[2007,"Gimme More","Britney Spears"],[2007,"See You Again","Miley Cyrus"],[2007,"Love Song","Sara Bareilles"],[2007,"Valerie","Mark Ronson feat. Amy Winehouse"],
+[2008,"I Kissed a Girl","Katy Perry"],[2008,"Hot n Cold","Katy Perry"],[2008,"Single Ladies (Put a Ring on It)","Beyoncé"],[2008,"Love Story","Taylor Swift"],[2008,"You Belong with Me","Taylor Swift",2009,"Album 2008, Single 2009"],[2008,"Womanizer","Britney Spears"],[2008,"Poker Face","Lady Gaga"],[2008,"Just Dance","Lady Gaga feat. Colby O’Donis"],[2008,"So What","P!nk"],
+[2009,"Party in the U.S.A.","Miley Cyrus"],[2009,"Bad Romance","Lady Gaga"],[2009,"TiK ToK","Kesha"],[2009,"I Gotta Feeling","Black Eyed Peas"],[2009,"Evacuate the Dancefloor","Cascada"],[2009,"Telephone","Lady Gaga feat. Beyoncé",2010,"Album 2009, Single 2010"],[2009,"Hey, Soul Sister","Train"],
+[2010,"Baby","Justin Bieber feat. Ludacris"],[2010,"California Gurls","Katy Perry feat. Snoop Dogg"],[2010,"Teenage Dream","Katy Perry"],[2010,"Firework","Katy Perry"],[2010,"Only Girl (In the World)","Rihanna"],[2010,"We R Who We R","Kesha"],[2010,"Waka Waka (This Time for Africa)","Shakira feat. Freshlyground"],[2010,"Dancing On My Own","Robyn"],[2010,"Satellite","Lena"],[2010,"Super Bass","Nicki Minaj",2011,"Deluxe-Album 2010, Single 2011"],
+[2011,"Born This Way","Lady Gaga"],[2011,"Call Me Maybe","Carly Rae Jepsen"],[2011,"What Makes You Beautiful","One Direction"],[2011,"We Found Love","Rihanna feat. Calvin Harris"],[2011,"Party Rock Anthem","LMFAO feat. Lauren Bennett & GoonRock"],[2011,"Someone Like You","Adele"],[2011,"Price Tag","Jessie J feat. B.o.B"],[2011,"Love On Top","Beyoncé"],
+[2012,"We Are Never Ever Getting Back Together","Taylor Swift"],[2012,"I Knew You Were Trouble","Taylor Swift"],[2012,"Starships","Nicki Minaj"],[2012,"I Love It","Icona Pop feat. Charli XCX"],[2012,"Euphoria","Loreen"],[2012,"Live While We’re Young","One Direction"],
+[2013,"Wrecking Ball","Miley Cyrus"],[2013,"We Can’t Stop","Miley Cyrus"],[2013,"Roar","Katy Perry"],[2013,"Timber","Pitbull feat. Kesha"],[2013,"Story of My Life","One Direction"],[2013,"Let It Go","Idina Menzel"],
+[2014,"Shake It Off","Taylor Swift"],[2014,"Blank Space","Taylor Swift"],[2014,"All About That Bass","Meghan Trainor"],[2014,"Problem","Ariana Grande feat. Iggy Azalea"],[2014,"Bang Bang","Jessie J, Ariana Grande & Nicki Minaj"],[2014,"Chandelier","Sia"],[2014,"Uptown Funk","Mark Ronson feat. Bruno Mars"],
+[2015,"Worth It","Fifth Harmony feat. Kid Ink"],[2015,"Cool for the Summer","Demi Lovato"],[2015,"Hello","Adele"],[2015,"Sorry","Justin Bieber"],[2015,"Lush Life","Zara Larsson"],
+[2016,"Work from Home","Fifth Harmony feat. Ty Dolla $ign"],[2016,"Shout Out to My Ex","Little Mix"],[2016,"Side to Side","Ariana Grande feat. Nicki Minaj"],[2016,"Can’t Stop the Feeling!","Justin Timberlake"],
+[2017,"Shape of You","Ed Sheeran"],[2017,"Look What You Made Me Do","Taylor Swift"],[2017,"New Rules","Dua Lipa"],[2017,"Havana","Camila Cabello feat. Young Thug"],
+[2018,"thank u, next","Ariana Grande"],[2018,"One Kiss","Calvin Harris & Dua Lipa"],[2018,"Shallow","Lady Gaga & Bradley Cooper"],[2018,"Sweet but Psycho","Ava Max"],
+[2019,"7 rings","Ariana Grande"],[2019,"bad guy","Billie Eilish"],[2019,"Cruel Summer","Taylor Swift",2023,"Album 2019, Single erst 2023"],[2019,"Don’t Start Now","Dua Lipa"],[2019,"Watermelon Sugar","Harry Styles",2020,"Album 2019, Single 2020"],
+[2020,"Rain on Me","Lady Gaga & Ariana Grande"],[2020,"Levitating","Dua Lipa"],[2020,"Pink Pony Club","Chappell Roan",0,"Zum Hit wurde der Song erst 2024"],
+[2021,"drivers license","Olivia Rodrigo"],[2021,"good 4 u","Olivia Rodrigo"],[2021,"Kiss Me More","Doja Cat feat. SZA"],
+[2022,"As It Was","Harry Styles"],[2022,"Anti-Hero","Taylor Swift"],[2022,"About Damn Time","Lizzo"],
+[2023,"Flowers","Miley Cyrus"],[2023,"Dance the Night","Dua Lipa"],[2023,"HOT TO GO!","Chappell Roan"],
+[2024,"Espresso","Sabrina Carpenter"],[2024,"Good Luck, Babe!","Chappell Roan"],[2024,"APT.","ROSÉ & Bruno Mars"],
+[2025,"Abracadabra","Lady Gaga"],[2025,"The Fate of Ophelia","Taylor Swift"],[2025,"Golden","HUNTR/X"],[2025,"Man I Need","Olivia Dean"],
+[2026,"drop dead","Olivia Rodrigo"]
+].map(([y,t,a,alt,note],i)=>({i,y,t,a,alt,note}));
+const TINT=["#ffd3e6","#dcff4a","#a9e4ff","#ffe08a","#ffc0a8"],tint=y=>TINT[Math.min(4,Math.floor((y-2000)/6))];
+const NAMES=["Team Lipgloss","Team Glitzer","Team Karaoke","Team Prosecco","Team Haarspray","Team Plateau"];
+const KEY="wgm-quiz-2",$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fresh=()=>({v:1,view:"home",setup:{names:NAMES.slice(0,2),goal:10,cost:true,eras:[true,true,true]},off:[],played:[],g:null});
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.v===1?d:null}catch{return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+let st=Object.assign(fresh(),load()),hist=[],find="",warn="";
+
+// ---------- Musik: 30-Sekunden-Ausschnitte, erst Deezer, dann Apple ----------
+const norm=x=>String(x).toLowerCase().normalize("NFKD").replace(/\(.*?\)|\[.*?\]| - .*$/g,"").replace(/\bpart i\b/,"pt 1").replace(/[^a-z0-9]/g,"");
+const lead=s=>s.a.split(/ feat\. | & |, /)[0],plain=x=>x.replace(/\(.*?\)/g,"").replace(/’/g,"'").replace(/\s+/g," ").trim();
+const VAR=/\b(karaoke|remix|mix|live|sped|slowed|cover|acoustic|instrumental|tribute|nightcore|workout|edit|version)\b/i;
+let jn=0;
+const jsonp=url=>new Promise((ok,no)=>{const n="__wgmcb"+(++jn),el=document.createElement("script"),end=()=>{clearTimeout(t);el.remove();window[n]=()=>{}};
+  const t=setTimeout(()=>{end();no(new Error("timeout"))},8000);
+  window[n]=d=>{end();ok(d)};el.onerror=()=>{end();no(new Error("net"))};el.src=url+"&callback="+n;document.head.append(el)});
+// rows: {title, artist, url, rank}
+function best(s,rows){const T=norm(s.t),A1=norm(lead(s));
+  const m=rows.filter(r=>r.url&&/^https:\/\//.test(r.url)&&norm(r.title).startsWith(T.slice(0,14))&&(x=>x&&(x.includes(A1)||A1.includes(x)))(norm(r.artist)));
+  const score=r=>(norm(r.title)===T?4:0)+(VAR.test(r.title)&&!VAR.test(s.t)?-3:0)+Math.min(1,(r.rank||0)/1e6);
+  return m.sort((a,b)=>score(b)-score(a))[0]||null}
+const deezer=async q=>{const d=await jsonp("https://api.deezer.com/search?limit=15&output=jsonp&q="+encodeURIComponent(q));if(d.error)throw new Error("deezer "+d.error.code);
+  return(d.data||[]).map(x=>({title:x.title,artist:x.artist&&x.artist.name||"",url:x.preview,rank:x.rank}))};
+const itunes=async q=>{const d=await jsonp("https://itunes.apple.com/search?entity=song&country=DE&limit=15&term="+encodeURIComponent(q));
+  return(d.results||[]).map((x,i)=>({title:x.trackName||"",artist:x.artistName||"",url:x.previewUrl,rank:1e6-i*5e4}))};
+const cache=new Map(),pend=new Map(),FRESH=9*60e3;
+const hot=i=>{const c=cache.get(i);return c&&Date.now()-c.at<FRESH?c:null};
+// Ergebnis: {url} | {url:null} (kein Treffer) | wirft bei fehlender Verbindung
+function source(i){const c=hot(i);if(c)return Promise.resolve(c);if(pend.has(i))return pend.get(i);
+  const s=S[i],t=plain(s.t),a=lead(s).replace(/’/g,"'");
+  const p=(async()=>{let net=0,hit=null;
+    for(const f of[()=>deezer(`artist:"${a}" track:"${t}"`),()=>deezer(`${a} ${t}`),()=>itunes(`${a} ${t}`)]){try{hit=best(s,await f())}catch{net++}if(hit)break}
+    if(!hit&&net===3)throw new Error("net");const r={url:hit?hit.url:null,at:Date.now(),got:hit};cache.set(i,r);return r})();
+  pend.set(i,p);p.then(()=>pend.delete(i),()=>pend.delete(i));return p}
+const ahead=()=>{const g=st.g;if(g)g.deck.slice(0,2).forEach(i=>source(i).catch(()=>{}))};
+
+const au=new Audio();au.preload="auto";
+let state="idle",tok=0,miss=0,redo=0,awake=false;
+function silence(){const n=800,b=new DataView(new ArrayBuffer(44+n)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");b.setUint32(4,36+n,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,"data");b.setUint32(40,n,true);
+  for(let i=0;i<n;i++)b.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+// iPhones erlauben Ton erst nach einem Tipp: beim ersten Tipp einmal lautlos abspielen
+const wake=()=>{if(awake)return;awake=true;au.src=silence();au.play().catch(()=>{})};
+const set=x=>{state=x;player()};
+function go(url,mine){au.src=url;au.play().then(()=>mine===tok&&set("play")).catch(e=>{if(mine===tok&&e.name!=="AbortError")set(e.name==="NotAllowedError"?"tap":"err")});
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:"Geheimer Song",artist:"White Girl Music Quiz"})}catch{}}
+function playCur(){const g=st.g;if(!g||g.cur==null)return;const mine=++tok,c=hot(g.cur);redo=0;
+  if(c&&c.url){miss=0;go(c.url,mine);ahead();return}
+  au.pause();set("load");source(g.cur).then(r=>{if(mine!==tok)return;
+    if(r.url){miss=0;go(r.url,mine);ahead()}else if(++miss<8){draw();render();playCur()}else set("err")},()=>mine===tok&&set("err"))}
+const hush=()=>{tok++;au.pause();state="idle"};
+au.addEventListener("ended",()=>{if(state==="play")set("end")});
+au.addEventListener("error",()=>{if(!st.g||state==="idle"||state==="load")return;if(redo++<1){cache.delete(st.g.cur);const mine=++tok;set("load");source(st.g.cur).then(r=>mine===tok&&(r.url?go(r.url,mine):set("err")),()=>mine===tok&&set("err"))}else set("err")});
+au.addEventListener("timeupdate",()=>{const b=$("#bar");if(b&&au.duration)b.style.width=Math.min(100,au.currentTime/au.duration*100)+"%"});
+const SAY={idle:["Song abspielen","Alle hören zu, der Titel bleibt geheim."],load:["Song wird geladen","Einen Moment."],play:["Song läuft","Alle hören zu, der Titel bleibt geheim."],pause:["Pause","Antippen, um weiterzuhören."],end:["Nochmal hören","Der Ausschnitt ist 30 Sekunden lang."],tap:["Song abspielen","Einmal antippen, dann geht es los."],err:["Nochmal versuchen","Der Song lädt nicht. Habt ihr Internet?"]};
+function player(){const p=$("#pl");if(!p)return;p.className="pl s-"+state;$("#pt").textContent=SAY[state][0];$("#ps").textContent=SAY[state][1];$("#pb").setAttribute("aria-label",state==="play"?"Pause":SAY[state][0])}
+const playerHTML=()=>`<div class="pl s-${state}" id="pl"><button type="button" id="pb" data-a="toggle" aria-label="Song abspielen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path class="ic-play" d="M7 4L20 12L7 20Z"/><path class="ic-pause" d="M6 4H10V20H6ZM14 4H18V20H14Z"/></svg></button><div><b id="pt">${SAY[state][0]}</b><span id="ps">${SAY[state][1]}</span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="track"><i id="bar"></i></div></div>`;
+
+// ---------- Spiellogik ----------
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const era=y=>y<2010?0:y<2020?1:2;
+const pool=()=>S.filter(s=>st.setup.eras[era(s.y)]&&!st.off.includes(s.t)).map(s=>s.i);
+const order=ids=>{const p=new Set(st.played);return[...shuffle(ids.filter(i=>!p.has(i))),...shuffle(ids.filter(i=>p.has(i)))]};
+const give=(t,i)=>{t.cards.push(i);t.cards.sort((a,b)=>S[a].y-S[b].y)};
+const fits=(cards,slot,i)=>{const lo=slot>0?S[cards[slot-1]].y:0,hi=slot<cards.length?S[cards[slot]].y:9999;return[S[i].y,S[i].alt].some(y=>y&&lo<=y&&y<=hi)};
+const mark=i=>{if(!st.played.includes(i))st.played.push(i);if(st.played.length>=S.length)st.played=[i]};
+const snap=()=>{hist.push(JSON.stringify(st.g));if(hist.length>12)hist.shift()};
+function draw(){const g=st.g;if(!g.deck.length){const used=new Set(g.teams.flatMap(t=>t.cards));used.add(g.cur);g.deck=shuffle(pool().filter(i=>!used.has(i)))}
+  if(!g.deck.length){g.phase="win";hush();return}
+  g.cur=g.deck.shift();mark(g.cur);Object.assign(g,{phase:"place",slot:null,tips:[],act:null,res:null,bonus:false})}
+function start(){const n=st.setup.names.map((x,i)=>x.trim()||NAMES[i]),ids=order(pool());
+  if(ids.length<n.length*st.setup.goal){warn=`Für ${n.length} Teams und ${st.setup.goal} Karten braucht ihr mindestens ${n.length*st.setup.goal} Songs. Gerade sind ${ids.length} aktiv.`;return}
+  warn="";hist=[];miss=0;st.g={goal:st.setup.goal,cost:st.setup.cost,turn:0,deck:ids,cur:null,teams:n.map(name=>({name,chips:2,cards:[]}))};
+  st.g.teams.forEach(t=>{const i=st.g.deck.shift();mark(i);t.cards.push(i)});st.view="game";draw();playCur()}
+const may=(g,i)=>i!==g.turn&&(!g.cost||g.teams[i].chips>0);
+function reveal(){const g=st.g,base=g.teams[g.turn].cards.slice();let who=-1;
+  if(fits(base,g.slot,g.cur))who=g.turn;else{const h=g.tips.find(x=>fits(base,x.slot,g.cur));if(h)who=h.t}
+  if(g.cost)g.tips.forEach(x=>g.teams[x.t].chips--);
+  if(who>=0)give(g.teams[who],g.cur);g.res={who};g.phase="reveal"}
+const winner=g=>g.teams.findIndex(t=>t.cards.length>=g.goal);
+const A={
+  start,again(){start()},addTeam(){st.setup.names.push(NAMES.find(x=>!st.setup.names.includes(x))||"Neues Team")},delTeam(i){st.setup.names.splice(+i,1)},
+  goal(n){st.setup.goal=+n},cost(v){st.setup.cost=v==="1"},era(i){const e=st.setup.eras;e[i]=!e[i];if(!e.some(Boolean))e[i]=true},
+  view(v){st.view=v;find=""},resume(){st.view="game"},
+  toggle(){if(state==="play"){au.pause();set("pause")}else if(state==="pause"||state==="end"){if(state==="end")au.currentTime=0;const m=tok;au.play().then(()=>m===tok&&set("play"),()=>set("err"))}else if(state!=="load"){if(state==="err"){cache.delete(st.g.cur);miss=0}playCur()}return true},
+  slot(n){const g=st.g;n=+n;if(g.phase==="place")g.slot=n;
+    else if(g.phase==="counter"&&g.act!=null&&n!==g.slot){const own=g.tips.find(x=>x.slot===n);if(own&&own.t!==g.act)return;g.tips=g.tips.filter(x=>x.t!==g.act);if(!own)g.tips.push({t:g.act,slot:n})}},
+  lock(){snap();const g=st.g,o=g.teams.map((t,i)=>i).filter(i=>may(g,i));if(!o.length)return reveal();g.phase="counter";g.tips=[];g.act=o[0]},
+  unlock(){const g=st.g;g.phase="place";g.tips=[];g.act=null},
+  act(i){st.g.act=+i},
+  reveal(){snap();reveal()},
+  swap(){snap();draw();st.view="game";playCur()},skip(){snap();st.g.teams[st.g.turn].chips--;draw();playCur()},
+  buy(){snap();const g=st.g,t=g.teams[g.turn];t.chips-=3;give(t,g.cur);g.res={who:g.turn,buy:true};g.phase="reveal"},
+  bonus(){const g=st.g,t=g.teams[g.turn];if(!g.bonus&&t.chips>4)return;g.bonus=!g.bonus;t.chips+=g.bonus?1:-1},
+  allow(){snap();const g=st.g;give(g.teams[g.turn],g.cur);g.res={who:g.turn,allow:true}},
+  next(){snap();const g=st.g;if(winner(g)>=0){g.phase="win";hush()}else{g.turn=(g.turn+1)%g.teams.length;draw();if(g.phase!=="win")playCur()}},
+  undo(){if(!hist.length)return;const c=st.g.cur;st.g=JSON.parse(hist.pop());st.view="game";if(st.g.cur!==c)playCur()},
+  end(){hush();st.g=null;hist=[];st.view="home"},allOn(){st.off=[]}
+};
+
+// ---------- Ansicht ----------
+const btn=(a,label,v="",c="",x="")=>`<button type="button" class="${c}" data-a="${a}" data-v="${v}" ${x}>${label}</button>`;
+const seg=(a,items,on)=>`<div class="seg">${items.map(([v,l])=>btn(a,l,v,"",`aria-pressed="${on(v)}"`)).join("")}</div>`;
+const card=i=>{const s=S[i];return`<div class="card" style="background:${tint(s.y)}"><span class="num">${s.y}</span><span><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span></div>`};
+const chips=n=>n===1?"1 Chip":n+" Chips";
+const hero='<div class="hero"><svg viewBox="0 0 360 236" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Discokugel mit Herzbrille"><use href="#ball"/></svg></div>';
+const V={
+home(){const s=st.setup;return[hero+`<div class="in" style="padding-top:4px"><h1 class="ttl">White Girl Music</h1><p class="sub">Song hören, Jahr schätzen, Zeitstrahl bauen. 150 Hits ab 2000.</p>
+<fieldset><legend>Wer spielt?</legend>${s.names.map((n,i)=>`<div class="team"><input type="text" id="team${i}" data-name="${i}" maxlength="24" aria-label="Name von Team ${i+1}" value="${esc(n)}">${s.names.length>2?btn("delTeam","×",i,"",`aria-label="Team ${i+1} entfernen"`):""}</div>`).join("")}${s.names.length<6?btn("addTeam","Team dazu","","",'style="background:var(--pale);width:100%"'):""}</fieldset>
+<fieldset><legend>Karten bis zum Sieg</legend>${seg("goal",[[5,"5, schnell"],[10,"10, normal"],[15,"15, lang"]],n=>s.goal===n)}</fieldset>
+<fieldset><legend>Dagegenhalten kostet</legend>${seg("cost",[["1","1 Chip"],["0","nichts"]],v=>s.cost===(v==="1"))}<p class="hint">Liegt ein Team falsch, schnappt sich das andere mit dem richtigen Platz die Karte.</p></fieldset>
+<fieldset><legend>Welche Jahre?</legend>${seg("era",[[0,"2000–09"],[1,"2010–19"],[2,"2020–26"]],i=>s.eras[i])}<p class="hint">${pool().length} von ${S.length} Songs aktiv</p></fieldset>
+<p role="alert" style="font-weight:800;margin-top:12px">${esc(warn)}</p>
+<div class="row" style="justify-content:center;margin-top:8px">${btn("view","Regeln","rules","quiet")}${btn("view","Songliste (Spoiler)","songs","quiet")}</div></div>`,
+(st.g?btn("resume","Weiterspielen"):"")+btn("start",st.g?"Neues Spiel":"Spiel starten","","go")]},
+
+game(){const p=st.g.phase;return p==="reveal"?V.reveal():p==="win"?V.win():V.turn()},
+
+turn(){const g=st.g,t=g.teams[g.turn],c=t.cards,ct=g.phase==="counter",o=g.teams.map((x,i)=>i).filter(i=>may(g,i));
+const slot=n=>{const lo=n>0&&S[c[n-1]].y,hi=n<c.length&&S[c[n]].y,l=!lo?`Vor ${hi}`:!hi?`Nach ${lo}`:lo===hi?`Auch ${lo}`:`Zwischen ${lo} und ${hi}`;
+const mine=ct&&n===g.slot,tip=ct&&g.tips.find(x=>x.slot===n),by=mine?t.name:tip?g.teams[tip.t].name:"";
+return btn("slot",by?`${l}: ${esc(by)}`:l,n,"slot"+(mine?" theirs":""),`aria-pressed="${ct?!!tip:g.slot===n}" ${mine||tip&&tip.t!==g.act?"disabled":""}`)};
+const a=ct&&g.act!=null?g.teams[g.act]:null;
+const top=ct?`<div class="dj"><h2>${esc(a.name)}, seht ihr das anders?</h2><p>Dann tippt unten auf einen anderen Platz. ${g.cost?"Das kostet 1 Chip. ":""}Liegt ${esc(t.name)} falsch und ihr richtig, gehört die Karte euch.</p>${o.length>1?`<div class="row mini">${o.map(i=>btn("act",esc(g.teams[i].name)+(g.tips.some(x=>x.t===i)?" (Tipp steht)":""),i,"tog",`aria-pressed="${g.act===i}"`)).join("")}</div>`:""}</div>`
+:`<div class="dj"><h2>${esc(t.name)} ist dran</h2><p>Wohin gehört der Song auf eurem Zeitstrahl?</p>${t.chips>0?`<div class="row mini">${btn("skip","Überspringen, 1 Chip")}${t.chips>2?btn("buy","Karte kaufen, 3 Chips"):""}</div>`:""}</div>`;
+return[`<div class="in">${playerHTML()}${top}<div class="line"><h2 style="margin-bottom:10px">Zeitstrahl von ${esc(t.name)}</h2>${c.map((i,n)=>slot(n)+card(i)).join("")}${slot(c.length)}</div></div>`,
+ct?btn("unlock","Zurück")+btn("reveal",g.tips.length?"Aufdecken":"Kein Einwand, aufdecken","","go"):btn("lock",g.slot===null?"Platz auswählen":"Hier einordnen","","go",g.slot===null?"disabled":"")]},
+
+reveal(){const g=st.g,s=S[g.cur],t=g.teams[g.turn],w=g.res.who,won=winner(g)>=0;
+const say=g.res.buy?"Gekauft!":g.res.allow?"Na gut, zählt!":w===g.turn?"Richtig!":w>=0?"Karte geklaut!":"Leider daneben!";
+return[`<div class="in"><h1 class="say">${say}</h1><div class="big" style="background:${tint(s.y)}"><div class="num">${s.y}</div><b>${esc(s.t)}</b><p>${esc(s.a)}</p>${s.note?`<p style="font-size:14px">${esc(s.note)}${s.alt?". Beide Jahre zählen.":""}</p>`:""}</div>
+<div class="under"><p style="font-weight:600">${w>=0?`Die Karte geht an ${esc(g.teams[w].name)}.`:"Niemand bekommt die Karte."}</p>
+${g.res.buy?"":btn("bonus",g.bonus?`${esc(t.name)} hat 1 Chip bekommen`:"Titel und Interpret vorher gewusst: 1 Chip","","tog",`aria-pressed="${g.bonus}"`)}
+${w<0?btn("allow","Trotzdem gelten lassen","","quiet"):""}</div></div>`,btn("next",won?"Zur Siegerehrung":"Nächster Song","","go")]},
+
+win(){const g=st.g,r=g.teams.slice().sort((a,b)=>b.cards.length-a.cards.length||b.chips-a.chips);
+return[hero+`<div class="in"><h1 class="ttl">${esc(r[0].name)} gewinnt!</h1><div class="rank">${r.map(t=>`<div><span>${esc(t.name)}</span><span>${t.cards.length} Karten</span></div>`).join("")}</div><div class="line"><h2 style="margin-bottom:10px">Der Sieger-Zeitstrahl</h2>${r[0].cards.map(i=>`<div style="margin-bottom:8px">${card(i)}</div>`).join("")}</div></div>`,btn("end","Teams ändern")+btn("again","Revanche","","go")]},
+
+menu(){const g=st.g;return[`<div class="in"><h1 class="say">Pause</h1><div class="rank">${g.teams.map(t=>`<div><span>${esc(t.name)}</span><span>${t.cards.length} von ${g.goal}, ${chips(t.chips)}</span></div>`).join("")}</div>
+<div class="under">${btn("undo","Letzten Schritt rückgängig","","",hist.length?"":"disabled")}${g.phase==="place"?btn("swap","Falsche Aufnahme, Song kostenlos tauschen"):""}${btn("view","Regeln","rules")}${btn("end","Spiel beenden","","quiet")}</div></div>`,btn("resume","Weiterspielen","","go")]},
+
+rules(){return[`<div class="in"><h1 class="say">So geht’s</h1><div class="sheet" style="margin-top:0"><ol><li>Legt das Handy in die Mitte. Jedes Team startet mit einer Karte und 2 Chips.</li><li>Der Song startet von selbst. Den Titel sieht niemand.</li><li>Das Team am Zug wählt, wo der Song auf seinem Zeitstrahl hingehört: davor, dazwischen oder danach.</li><li>Bevor aufgedeckt wird, dürfen die anderen dagegenhalten und einen anderen Platz tippen.</li><li>Liegt das Team am Zug richtig, behält es die Karte. Liegt es falsch, geht sie an das Team mit dem richtigen Gegentipp.</li><li>Wer zuerst genug Karten hat, gewinnt.</li></ol></div>
+<div class="sheet"><h2>Chips</h2><ul><li>Das Team am Zug sagt vor dem Aufdecken Titel und Interpret richtig: 1 Chip dazu, höchstens 5.</li><li>1 Chip: dagegenhalten (vor dem Spiel auf kostenlos umstellbar).</li><li>1 Chip: Song überspringen.</li><li>3 Chips: Karte ohne Raten nehmen.</li></ul></div>
+<div class="sheet"><h2>Welches Jahr zählt?</h2><p style="margin-top:8px">Das Jahr der ersten Veröffentlichung. Fallen Album und Single in verschiedene Jahre, gelten beide. Gleiche Jahre dürfen links oder rechts voneinander liegen.</p></div></div>`,btn("view","Zurück",st.g?"menu":"home","go")]},
+
+songs(){return[`<div class="in"><h1 class="say">Songliste</h1><input type="search" id="find" placeholder="Titel oder Interpret suchen" aria-label="Songliste durchsuchen" value="${esc(find)}"><p class="hint">Haken weg heißt: Der Song kommt nicht vor. <span id="cnt"></span></p>${st.off.length?btn("allOn","Alle wieder aktivieren","","quiet"):""}<div id="list"></div></div>`,btn("view","Fertig","home","go")]}
+};
+function list(){const f=find.toLowerCase(),r=S.filter(s=>(s.t+" "+s.a+" "+s.y).toLowerCase().includes(f));let y=0;
+$("#cnt").textContent=`${S.length-st.off.length} von ${S.length} aktiv.`;
+$("#list").innerHTML=r.map(s=>(s.y!==y?`<h2 class="yr">${y=s.y}</h2>`:"")+`<label class="song"><input type="checkbox" data-song="${s.i}" ${st.off.includes(s.t)?"":"checked"}><span><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span></label>`).join("")||"<p>Nichts gefunden.</p>"}
+let last="";
+function render(){if(!st.g&&["game","menu"].includes(st.view))st.view="home";
+const[b,f]=V[st.view](),g=st.g,key=st.view+(g?g.phase+g.turn+g.cur:"");
+$("#view").innerHTML=b;$("#foot>div").innerHTML=f;
+const h=$("#head");h.hidden=!(g&&st.view==="game"&&g.phase!=="win");
+if(!h.hidden){h.innerHTML=`<div><div class="score">${g.teams.map((t,i)=>`<span class="${i===g.turn?"on":""}">${esc(t.name)}<br>${t.cards.length}/${g.goal} · ${chips(t.chips)}</span>`).join("")}</div>${btn("view","Menü","menu")}</div>`;const o=h.querySelector(".on"),sc=h.querySelector(".score");sc.scrollLeft=o.offsetLeft-sc.offsetLeft-8}
+if(st.view==="songs")list();
+if(key!==last)$("#main").scrollTop=0;last=key;save()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(["start","again","next","skip","swap","undo"].includes(b.dataset.a))wake();if(b.dataset.a==="toggle")awake=true;
+if(A[b.dataset.a](b.dataset.v)!==true)render()});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.name){st.setup.names[d.name]=e.target.value;save()}
+else if(e.target.id==="find"){find=e.target.value;list()}
+else if(d.song){const t=S[d.song].t;st.off=e.target.checked?st.off.filter(x=>x!==t):[...st.off,t];$("#cnt").textContent=`${S.length-st.off.length} von ${S.length} aktiv.`;save()}});
+render();
+if(st.g&&st.view==="game")ahead();
+window.__wgm={S,fits,best,source,au,get st(){return st},get state(){return state}};
+}
+</script>
+</body>
+</html>
