@@ -214,7 +214,9 @@ function draw(){const g=st.g;if(!g.deck.length){const used=new Set(g.teams.flatM
 function start(){const n=st.setup.names.map((x,i)=>x.trim()||NAMES[i]),ids=order(pool());
   if(ids.length<n.length*st.setup.goal){warn=`Für ${n.length} Teams und ${st.setup.goal} Karten braucht ihr mindestens ${n.length*st.setup.goal} Songs. Gerade sind ${ids.length} aktiv.`;return}
   warn="";hist=[];miss=0;st.g={goal:st.setup.goal,cost:st.setup.cost,turn:0,deck:ids,cur:null,teams:n.map(name=>({name,chips:2,cards:[]}))};
-  st.g.teams.forEach(t=>{const i=st.g.deck.shift();mark(i);t.cards.push(i)});st.view="game";draw();playCur()}
+  // Startkarten aus der Mitte der Jahre, sonst wäre "davor" oder "danach" geschenkt
+  const ys=ids.map(i=>S[i].y).sort((a,b)=>a-b),lo=ys[Math.floor(ys.length*.25)],hi=ys[Math.floor(ys.length*.75)];
+  st.g.teams.forEach(t=>{const k=Math.max(0,ids.findIndex(i=>S[i].y>=lo&&S[i].y<=hi)),i=ids.splice(k,1)[0];mark(i);t.cards.push(i)});st.view="game";draw();playCur()}
 const may=(g,i)=>i!==g.turn&&(!g.cost||g.teams[i].chips>0);
 function reveal(){const g=st.g,base=g.teams[g.turn].cards.slice();let who=-1;
   if(fits(base,g.slot,g.cur))who=g.turn;else{const h=g.tips.find(x=>fits(base,x.slot,g.cur));if(h)who=h.t}
@@ -306,6 +308,10 @@ else if(e.target.id==="find"){find=e.target.value;list()}
 else if(d.song){const t=S[d.song].t;st.off=e.target.checked?st.off.filter(x=>x!==t):[...st.off,t];$("#cnt").textContent=`${S.length-st.off.length} von ${S.length} aktiv.`;save()}});
 render();
 if(st.g&&st.view==="game")ahead();
+// Prüfseite: Adresse mit #check öffnen (Spoiler)
+if(location.hash==="#check")(async()=>{const bad=[],odd=[];$("#foot").hidden=true;for(const s of S){$("#view").innerHTML=`<div class="in"><p id="chk">prüfe ${s.i+1}</p></div>`;let x=null;try{x=await source(s.i)}catch{}
+  if(!x||!x.got)bad.push(s.t+" / "+s.a);else if(norm(x.got.title)!==norm(s.t)||x.got.title.includes("(")||x.got.title.includes(" - ")||norm(x.got.artist)!==norm(lead(s)))odd.push(s.t+" / "+lead(s)+" => "+x.got.title+" / "+x.got.artist+(x.url.includes("apple")?" [A]":""));await new Promise(r=>setTimeout(r,130))}
+  $("#view").innerHTML='<div class="in"><p id="chk"></p><pre style="white-space:pre-wrap;font-size:12px" id="chl"></pre></div>';$("#chk").textContent="FERTIG fehlt: "+bad.length;$("#chl").textContent="FEHLT\n"+bad.join("\n")+"\n\nABWEICHEND\n"+odd.join("\n")})();
 window.__wgm={S,fits,best,source,au,get st(){return st},get state(){return state}};
 }
 </script>
